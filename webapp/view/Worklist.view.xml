@@ -8,7 +8,7 @@
 				<VBox fitContainer="true">
 					<smartVariantManagement:SmartVariantManagement class="SapUiSmallMarginBegin" id="pageVariantId" persistencyKey="PageVariantPKey"/>
 					<smartFilterBar:SmartFilterBar id="smartFilterBar" useDateRangeType="true" entitySet="ReqHeaderSet" search="onSearch" showClearOnFB="true"
-						clear="onClear" considerSelectionVariants="true" persistencyKey="SmartFilterPKey" liveMode="true" smartVariant="pageVariantId"
+						clear=".onClear" considerSelectionVariants="true" persistencyKey="SmartFilterPKey" liveMode="true" smartVariant="pageVariantId"
 						useProvidedNavigationProperties="true">
 						<smartFilterBar:controlConfiguration>
 							<smartFilterBar:ControlConfiguration visibleInAdvancedArea="true" preventInitialDataFetchInValueHelpDialog="false" index="0"
@@ -41,26 +41,34 @@
 						</smartFilterBar:controlConfiguration>
 					</smartFilterBar:SmartFilterBar>
 				</VBox>
+				<!-- S4 Retrofit: useExportToExcel → enableExport (deprecated as of 1.100, replaced by enableExport) -->
+				<!-- Old: dataReceived="onDataReceived" -->
+				<!-- S4 Retrofit: dataReceived → beforeRebindTable (deprecated as of 1.56, use beforeRebindTable event to attach/listen to binding events directly) -->
+				<!-- Old: 				dataReceived="onDataReceived" persistencyKey="SmartTablePKey" fieldChange=".onSelectionChange" smartVariant="pageVariantId" -->
 				<smartTable:SmartTable id="smartTable_ResponsiveTable" smartFilterId="smartFilterBar" demandPopin="false" tableType="ResponsiveTable"
 					editable="false" entitySet="ReqHeaderSet" showVariantManagement="true" useVariantManagement="true" useTablePersonalisation="true"
-					header="Sales Price Maintenance Requests" showRowCount="true" useExportToExcel="true" enableAutoBinding="true" initialise="onInitialise"
-					dataReceived="onDataReceived" persistencyKey="SmartTablePKey" fieldChange="onSelectionChange" smartVariant="pageVariantId"
-					showFullScreenButton="true" class="sapUiResponsiveContentPadding" beforeRebindTable="onBeforeRebindTable"
+					header="Sales Price Maintenance Requests" showRowCount="true" enableExport="true" enableAutoBinding="true" initialise=".onInitialise"
+					persistencyKey="SmartTablePKey" fieldChange=".onSelectionChange" smartVariant="pageVariantId"
+					showFullScreenButton="true" class="sapUiResponsiveContentPadding" beforeRebindTable=".onBeforeRebindTable"
 					initiallyVisibleFields="ZspmReq,ReqDate,Requestor,Status,Vkorg,VkorgText,Kunag,KunagText,RunRetro,IntNotes,BuyingErp,Kschl">
 					<smartTable:layoutData>
 						<FlexItemData growFactor="1" baseSize="0%"/>
 					</smartTable:layoutData>
 					<Table id="S1Table2" growing="true" growingScrollToLoad="true" inset="false" width="100%" mode="SingleSelectLeft"
-						selectionChange="onSelectionChange"/>
+						selectionChange=".onSelectionChange"/>
 				</smartTable:SmartTable>
 			</VBox>
 		</content>
 		<footer>
 			<OverflowToolbar>
 				<ToolbarSpacer/>
-				<Button id="btnView" press="onPressViewDetail" visible="false" type="Emphasized" icon="sap-icon://detail-view" text="{i18n>btnView}"/>
-				<Button id="idBtnApproveLanding" type="Accept" visible="false" text="Approve" icon="sap-icon://accept" press="onApproveBtnPress"/>
-				<Button id="idBtnRejectLanding" type="Reject" visible="false" text="Deny" icon="sap-icon://decline" press="onRejectBtnPress"/>
+				<Button id="btnView" press=".onPressViewDetail" visible="false" type="Emphasized" icon="sap-icon://detail-view" text="{i18n>btnView}"/>
+				<!-- S4 Retrofit: onApproveBtnPress → .onApproveBtnPress (ambiguous event handler must be prefixed with dot for controller-defined handlers) -->
+				<!-- Old: <Button id="idBtnApproveLanding" type="Accept" visible="false" text="Approve" icon="sap-icon://accept" press=".onApproveBtnPress"/> -->
+				<Button id="idBtnApproveLanding" type="Accept" visible="false" text="Approve" icon="sap-icon://accept" press=".onApproveBtnPress"/>
+				<!-- S4 Retrofit: onRejectBtnPress → .onRejectBtnPress (ambiguous event handler must be prefixed with dot for controller-defined handlers) -->
+				<!-- Old: <Button id="idBtnRejectLanding" type="Reject" visible="false" text="Deny" icon="sap-icon://decline" press=".onRejectBtnPress"/> -->
+				<Button id="idBtnRejectLanding" type="Reject" visible="false" text="Deny" icon="sap-icon://decline" press=".onRejectBtnPress"/>
 			</OverflowToolbar>
 		</footer>
 	</Page>

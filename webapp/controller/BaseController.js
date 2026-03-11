@@ -1,6 +1,8 @@
 sap.ui.define([
-		"sap/ui/core/mvc/Controller"
-	], function (Controller) {
+		"sap/ui/core/mvc/Controller",
+		"sap/m/library",
+		"sap/ui/core/UIComponent"
+	], function (Controller, mLibrary, UIComponent) {
 		"use strict";
 
 		return Controller.extend("spm3pa.ZFX_SPM3pApp.controller.BaseController", {
@@ -10,7 +12,7 @@ sap.ui.define([
 			 * @returns {sap.ui.core.routing.Router} the router for this component
 			 */
 			getRouter : function () {
-				return sap.ui.core.UIComponent.getRouterFor(this);
+				return UIComponent.getRouterFor(this);
 			},
 
 			/**
@@ -49,7 +51,7 @@ sap.ui.define([
 			 */
 			onShareEmailPress : function () {
 				var oViewModel = (this.getModel("objectView") || this.getModel("worklistView"));
-				sap.m.URLHelper.triggerEmail(
+				mLibrary.URLHelper.triggerEmail(
 					null,
 					oViewModel.getProperty("/shareSendEmailSubject"),
 					oViewModel.getProperty("/shareSendEmailMessage")

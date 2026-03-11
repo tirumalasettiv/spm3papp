@@ -1,0 +1,170 @@
+[
+  {
+    "file": "webapp/Component.js",
+    "line": 7,
+    "change": "global",
+    "old": "(see source)",
+    "new": "\"sap/ui/thirdparty/jquery\"",
+    "reason": "global jQuery → sap/ui/thirdparty/jquery (avoid global variable access per Best Practices)"
+  },
+  {
+    "file": "webapp/Component.js",
+    "line": 64,
+    "change": "global",
+    "old": "if (jQuery(document.body).hasClass(\"sapUiSizeCozy\") || jQuery(document.body).hasClass(\"sapUiSizeCompact\")) {",
+    "new": "if (jQuery(document.body).hasClass(\"sapUiSizeCozy\") || jQuery(document.body).hasClass(\"sapUiSizeCompact\")) {",
+    "reason": "global jQuery → imported jQuery (avoid global variable access per Best Practices)"
+  },
+  {
+    "file": "webapp/controller/Object.controller.js",
+    "line": 34,
+    "change": "sap.ui.xmlfragment",
+    "old": "(see source)",
+    "new": "\"sap/ui/core/Fragment\"",
+    "reason": "sap.ui.xmlfragment → Fragment.load (deprecated global fragment instantiation replaced by modular Fragment API)"
+  },
+  {
+    "file": "webapp/controller/Object.controller.js",
+    "line": 59,
+    "change": "sap.ui.xmlfragment",
+    "old": "(see source)",
+    "new": "Fragment",
+    "reason": "sap.ui.xmlfragment → Fragment.load (deprecated global fragment instantiation replaced by modular Fragment API)"
+  },
+  {
+    "file": "webapp/manifest.json",
+    "line": 2,
+    "change": "no-outdated-manifest-version",
+    "old": "(see source)",
+    "new": "(fixed by AI)",
+    "reason": "manifest.json must be migrated to Version 2"
+  },
+  {
+    "file": "webapp/manifest.json",
+    "line": 62,
+    "change": "no-legacy-ui5-version-in-manifest",
+    "old": "(see source)",
+    "new": "(fixed by AI)",
+    "reason": "Use UI5 version 1.136.0 or higher in manifest.json"
+  },
+  {
+    "file": "webapp/model/formatter.js",
+    "line": 1,
+    "change": "(Configuration.getFormatSettings()",
+    "old": "sap.ui.define([\"sap/ui/core/Configuration\", \"sap/ui/core/format/DateFormat\"], function (Configuration, DateFormat) {",
+    "new": "sap.ui.define([\"sap/base/i18n/Formatting\", \"sap/ui/core/format/DateFormat\"], function (Formatting, DateFormat) {",
+    "reason": "sap/ui/core/Configuration → sap/base/i18n/Formatting (Configuration.getFormatSettings() replaced by Formatting module as of UI5 1.120)"
+  },
+  {
+    "file": "webapp/model/formatter.js",
+    "line": 21,
+    "change": "Configuration.getFormatSettings().getDatePattern()",
+    "old": "var sPattern = Configuration.getFormatSettings().getDatePattern(\"medium\");",
+    "new": "var sPattern = Formatting.getDatePattern(\"medium\");",
+    "reason": "Configuration.getFormatSettings().getDatePattern() → Formatting.getDatePattern() (getFormatSettings() deprecated as of UI5 1.120; use sap/base/i18n/Formatting directly)"
+  },
+  {
+    "file": "webapp/model/models.js",
+    "line": 16,
+    "change": "jQuery.sap.getObject",
+    "old": "var fnGetUser = jQuery.sap.getObject(\"sap.ushell.Container.getUser\"),",
+    "new": "var fnGetUser = sap.ushell && sap.ushell.Container && sap.ushell.Container.getUser,",
+    "reason": "jQuery.sap.getObject → native property chain traversal (jQuery.sap.getObject deprecated since 1.58)"
+  },
+  {
+    "file": "webapp/test.html",
+    "line": 6,
+    "change": "1.136)",
+    "old": "<link rel=\"stylesheet\" type=\"text/css\" href=\"resources/sap/ui/core/themes/sap_belize/library.css\">",
+    "new": "<link rel=\"stylesheet\" type=\"text/css\" href=\"resources/sap/ui/core/themes/sap_horizon/library.css\">",
+    "reason": "sap_belize → sap_horizon (sap_belize is deprecated; sap_horizon is the current default theme as of UI5 1.136)"
+  },
+  {
+    "file": "webapp/view/NotFound.view.xml",
+    "line": 6,
+    "change": "sap.m.MessagePage",
+    "old": "<MessagePage",
+    "new": "<!-- Old: \ttitle=\"{i18n>notFoundTitle}\" -->",
+    "reason": "sap.m.MessagePage → sap.m.IllustratedMessage (deprecated as of 1.112; use IllustratedMessage instead)"
+  },
+  {
+    "file": "webapp/view/Object.view.xml",
+    "line": 107,
+    "change": "1.93,",
+    "old": "<f:SimpleForm  maxContainerCols=\"2\" editable=\"true\" layout=\"ResponsiveGridLayout\" labelSpanXL=\"1\" labelSpanL=\"2\"",
+    "new": "<!--       labelSpanM=\"2\" labelSpanS=\"3\" adjustLabelSpan=\"false\" emptySpanL=\"6\" emptySpanM=\"6\" columnsL=\"1\" columnsM=\"1\" width=\"auto\" -->",
+    "reason": "SimpleForm[minWidth] → removed (deprecated as of 1.93, use another Layout)"
+  },
+  {
+    "file": "webapp/view/Object.view.xml",
+    "line": 140,
+    "change": "1.119,",
+    "old": "<MultiInput showValueHelp=\"true\" valueHelpOnly=\"true\" valueHelpRequest=\"handleApprover\" editable=\"false\" tokens=\"{oUserNotificationModel>/}\"",
+    "new": "<!--       id=\"BtnAddUser\" width=\"100%\"> -->",
+    "reason": "MultiInput[valueHelpOnly] → removed (deprecated as of 1.119, property should not be used anymore)"
+  },
+  {
+    "file": "webapp/view/Object.view.xml",
+    "line": 221,
+    "change": "1.119,",
+    "old": "<MultiInput id=\"idGsPartno\" valueState=\"{SalesPriceLocalMDL>/MatnrVs}\" placeholder=\"Select Material Number*\"",
+    "new": "<!--       value=\"{SalesPriceLocalMDL>/Matnr}\" liveChange=\"onItmMatrlLiveChange\" valueHelpRequest=\"onVHMaterialNumber\" valueHelpOnly=\"false\" -->",
+    "reason": "MultiInput[valueHelpOnly] → removed (deprecated as of 1.119, property should not be used anymore)"
+  },
+  {
+    "file": "webapp/view/Object.view.xml",
+    "line": 263,
+    "change": "1.117,",
+    "old": "(see source)",
+    "new": "<!-- S4 Retrofit: Table[visibleRowCount] → Table[rowMode] aggregation (deprecated as of 1.119, use rowMode aggregation instead) -->",
+    "reason": "Table[showColumnVisibilityMenu] → removed (deprecated as of 1.117, use ColumnMenu with custom menu item in headerMenu association)"
+  },
+  {
+    "file": "webapp/view/Object.view.xml",
+    "line": 264,
+    "change": "1.119,",
+    "old": "<t:Table selectionMode=\"Single\" showColumnVisibilityMenu=\"true\" selectionBehavior=\"Row\" firstVisibleRow=\"3\"",
+    "new": "<!--       rows=\"{ItemDataTableMDL>/results}\" rowActionCount=\"1\" id=\"ZTabel\" visibleRowCount=\"10\"> -->",
+    "reason": "Table[visibleRowCount] → Table[rowMode] aggregation (deprecated as of 1.119, use rowMode aggregation instead)"
+  },
+  {
+    "file": "webapp/view/ObjectNotFound.view.xml",
+    "line": 6,
+    "change": "sap.m.MessagePage",
+    "old": "<MessagePage",
+    "new": "<!-- Old: \ttitle=\"{i18n>objectTitle}\" -->",
+    "reason": "sap.m.MessagePage → sap.m.IllustratedMessage (deprecated as of 1.112, use IllustratedMessage instead)"
+  },
+  {
+    "file": "webapp/view/Worklist.view.xml",
+    "line": 44,
+    "change": "1.100,",
+    "old": "dataReceived=\"onDataReceived\"",
+    "new": "<!-- S4 Retrofit: dataReceived → beforeRebindTable (deprecated as of 1.56, use beforeRebindTable event to attach/listen to binding events directly) -->",
+    "reason": "useExportToExcel → enableExport (deprecated as of 1.100, replaced by enableExport)"
+  },
+  {
+    "file": "webapp/view/Worklist.view.xml",
+    "line": 46,
+    "change": "1.56,",
+    "old": "dataReceived=\"onDataReceived\" persistencyKey=\"SmartTablePKey\" fieldChange=\".onSelectionChange\" smartVariant=\"pageVariantId\"",
+    "new": "<smartTable:SmartTable id=\"smartTable_ResponsiveTable\" smartFilterId=\"smartFilterBar\" demandPopin=\"false\" tableType=\"ResponsiveTable\"",
+    "reason": "dataReceived → beforeRebindTable (deprecated as of 1.56, use beforeRebindTable event to attach/listen to binding events directly)"
+  },
+  {
+    "file": "webapp/view/Worklist.view.xml",
+    "line": 66,
+    "change": "onApproveBtnPress",
+    "old": "<Button id=\"idBtnApproveLanding\" type=\"Accept\" visible=\"false\" text=\"Approve\" icon=\"sap-icon://accept\" press=\".onApproveBtnPress\"/>",
+    "new": "<Button id=\"idBtnApproveLanding\" type=\"Accept\" visible=\"false\" text=\"Approve\" icon=\"sap-icon://accept\" press=\".onApproveBtnPress\"/>",
+    "reason": "onApproveBtnPress → .onApproveBtnPress (ambiguous event handler must be prefixed with dot for controller-defined handlers)"
+  },
+  {
+    "file": "webapp/view/Worklist.view.xml",
+    "line": 69,
+    "change": "onRejectBtnPress",
+    "old": "<Button id=\"idBtnRejectLanding\" type=\"Reject\" visible=\"false\" text=\"Deny\" icon=\"sap-icon://decline\" press=\".onRejectBtnPress\"/>",
+    "new": "<Button id=\"idBtnRejectLanding\" type=\"Reject\" visible=\"false\" text=\"Deny\" icon=\"sap-icon://decline\" press=\".onRejectBtnPress\"/>",
+    "reason": "onRejectBtnPress → .onRejectBtnPress (ambiguous event handler must be prefixed with dot for controller-defined handlers)"
+  }
+]

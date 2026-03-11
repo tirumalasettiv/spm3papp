@@ -3,8 +3,10 @@ sap.ui.define([
 	"sap/ui/core/UIComponent",
 	"sap/ui/Device",
 	"spm3pa/ZFX_SPM3pApp/model/models",
-	"spm3pa/ZFX_SPM3pApp/controller/ErrorHandler"
-], function (UIComponent, Device, models, ErrorHandler) {
+	"spm3pa/ZFX_SPM3pApp/controller/ErrorHandler",
+	// S4 Retrofit: global jQuery → sap/ui/thirdparty/jquery (avoid global variable access per Best Practices)
+	"sap/ui/thirdparty/jquery"
+], function (UIComponent, Device, models, ErrorHandler, jQuery) {
 	"use strict";
 
 	return UIComponent.extend("spm3pa.ZFX_SPM3pApp.Component", {
@@ -59,6 +61,8 @@ sap.ui.define([
 		getContentDensityClass: function () {
 			if (this._sContentDensityClass === undefined) {
 				// check whether FLP has already set the content density class; do nothing in this case
+				// S4 Retrofit: global jQuery → imported jQuery (avoid global variable access per Best Practices)
+				/* Old: if (jQuery(document.body).hasClass("sapUiSizeCozy") || jQuery(document.body).hasClass("sapUiSizeCompact")) { */
 				if (jQuery(document.body).hasClass("sapUiSizeCozy") || jQuery(document.body).hasClass("sapUiSizeCompact")) {
 					this._sContentDensityClass = "";
 				} else if (!Device.support.touch) { // apply "compact" mode if touch is not supported

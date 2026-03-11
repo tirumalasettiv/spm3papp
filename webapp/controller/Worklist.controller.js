@@ -5,8 +5,16 @@ sap.ui.define([
 	"sap/ui/core/routing/History",
 	"spm3pa/ZFX_SPM3pApp/model/formatter",
 	"sap/ui/model/Filter",
-	"sap/ui/model/FilterOperator"
-], function (BaseController, JSONModel, History, formatter, Filter, FilterOperator) {
+	"sap/ui/model/FilterOperator",
+	"sap/m/Button",
+	"sap/m/Dialog",
+	"sap/m/Label",
+	"sap/m/MessageBox",
+	"sap/m/MessageToast",
+	"sap/m/TextArea",
+	"sap/ui/core/BusyIndicator",
+	"sap/ui/core/Element"
+], function (BaseController, JSONModel, History, formatter, Filter, FilterOperator, Button, Dialog, Label, MessageBox, MessageToast, TextArea, BusyIndicator, Element) {
 	"use strict";
 	var oGlobalModel;
 	var that;
@@ -71,14 +79,14 @@ sap.ui.define([
 			var mBindingParams = oEvent.getParameter("bindingParams");
 			var sBuyingErp = this.getView().byId("foo")._getSelectedItemText();
 			if (sBuyingErp !== "") {
-				var UserFilter = new sap.ui.model.Filter("BuyingErp", sap.ui.model.FilterOperator.EQ, sBuyingErp);
+				var UserFilter = new Filter("BuyingErp", FilterOperator.EQ, sBuyingErp);
 				mBindingParams.filters.push(UserFilter);
 			}
 		},
 		onPressViewDetail: function (oEvent) {
 			var itemSelected = this.getView().byId("S1Table2").getSelectedItem();
 			if (!itemSelected) {
-				sap.m.MessageBox.warning("Select the Request to Proceed");
+				MessageBox.warning("Select the Request to Proceed");
 			} else {
 				oGlobalModel = this.getModel("globalModel");
 				oGlobalModel.setProperty("/FromView", true);
@@ -137,15 +145,15 @@ sap.ui.define([
 		onApproveBtnPress: function (oEvent) {
 			var oApproveDialog;
 			//	if (oEvent.getParameters().id.includes("idBtnApprove")) {
-			oApproveDialog = new sap.m.Dialog({
+			oApproveDialog = new Dialog({
 				title: "Approve Request",
 				type: "Message",
 				state: 'Success',
 				content: [
-					new sap.m.Label({
+					new Label({
 						text: "Comment"
 					}),
-					new sap.m.TextArea('confirmDialogArea', {
+					new TextArea('confirmDialogArea', {
 						maxLength: 500,
 						liveChange: function (oEvent) {
 							var sText = oEvent.getParameter('value');
@@ -156,16 +164,16 @@ sap.ui.define([
 					})
 
 				],
-				beginButton: new sap.m.Button({
+				beginButton: new Button({
 					text: 'Approve',
 					press: function () {
-						var sComments = sap.ui.getCore().byId('confirmDialogArea').getValue();
+						var sComments = Element.getElementById('confirmDialogArea').getValue();
 						var sStatus = "APPROVED";
 						that.onActionBtnPress(sComments, sStatus);
 						oApproveDialog.close();
 					}
 				}),
-				endButton: new sap.m.Button({
+				endButton: new Button({
 					text: "Cancel",
 					press: function () {
 						oApproveDialog.close();
@@ -180,15 +188,15 @@ sap.ui.define([
 		},
 		onRejectBtnPress: function(oEvent) {
 			var oApproveDialog;
-			oApproveDialog = new sap.m.Dialog({
+			oApproveDialog = new Dialog({
 				title: "Reject Request",
 				type: "Message",
 				state: 'Error',
 				content: [
-					new sap.m.Label({
+					new Label({
 						text: "Comment"
 					}),
-					new sap.m.TextArea('confirmDialogArea', {
+					new TextArea('confirmDialogArea', {
 						liveChange: function (oEvent) {
 							var sText = oEvent.getParameter('value');
 							var sParent = oEvent.getSource().getParent();
@@ -204,17 +212,17 @@ sap.ui.define([
 					})
 
 				],
-				beginButton: new sap.m.Button({
+				beginButton: new Button({
 					text: 'Deny',
 					enabled: false,	//SPV Changes - CR 5500014810 - AKHAMIS1
 					press: function () {
-						var sComments = sap.ui.getCore().byId('confirmDialogArea').getValue();
+						var sComments = Element.getElementById('confirmDialogArea').getValue();
 						var sStatus = "DENIED";
 						that.onActionBtnPress(sComments, sStatus);
 						oApproveDialog.close();
 					}
 				}),
-				endButton: new sap.m.Button({
+				endButton: new Button({
 					text: "Cancel",
 					press: function () {
 						oApproveDialog.close();
@@ -227,7 +235,7 @@ sap.ui.define([
 			oApproveDialog.open();
 		},
 		onActionBtnPress: function (sComments, sStatus) {
-			sap.ui.core.BusyIndicator.show();
+			BusyIndicator.show();
 			//	var sRequestID = this.getView().getModel("SalesPriceLocalMDL").getProperty("/ReqNo");
 			var aRowBinding = this.getView().byId("S1Table2");
 			var sRequestID = aRowBinding.getSelectedItem().getBindingContext().getObject().ZspmReq;
@@ -249,21 +257,21 @@ sap.ui.define([
 					success: function (oData,
 						response) {
 						// everything is OK
-						sap.ui.core.BusyIndicator.hide();
+						BusyIndicator.hide();
 						oDataResponce = response;
 						if (oDataResponce.statusCode === "201") {
 							if (oData.Flag !== "S") {
 								sMessage = oData.Message;
 								//sap.m.MessageToast.show(sMessage);
 								var bCompact = !!that.getView().$().closest(".sapUiSizeCompact").length;
-								sap.m.MessageBox.information(
+								MessageBox.information(
 									sMessage, {
 										styleClass: bCompact ? "sapUiSizeCompact" : ""
 									}
 								);
 							} else {
 								sMessage = sStatus;
-								sap.m.MessageToast.show(sMessage);
+								MessageToast.show(sMessage);
 								//that.getRouter().navTo("worklist");
 								that.onrebindTable();
 							}
@@ -273,13 +281,13 @@ sap.ui.define([
 					},
 
 					error: function (err) {
-						sap.ui.core.BusyIndicator.hide();
+						BusyIndicator.hide();
 						//	var responseText = JSON.parse(err.responseText).error.innererror.errordetails[0].message;
-						sap.m.MessageBox.show(err.message, {
+						MessageBox.show(err.message, {
 							styleClass: "sapUiSizeCompact",
-							icon: sap.m.MessageBox.Icon.ERROR,
+							icon: MessageBox.Icon.ERROR,
 							title: "Error",
-							actions: [sap.m.MessageBox.Action.OK]
+							actions: [MessageBox.Action.OK]
 						});
 					}
 				});

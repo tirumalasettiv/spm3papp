@@ -13,7 +13,9 @@ sap.ui.define([
 			},
 
 			createFLPModel : function () {
-				var fnGetUser = jQuery.sap.getObject("sap.ushell.Container.getUser"),
+				// S4 Retrofit: jQuery.sap.getObject → native property chain traversal (jQuery.sap.getObject deprecated since 1.58)
+				/* Old: var fnGetUser = jQuery.sap.getObject("sap.ushell.Container.getUser"), */
+				var fnGetUser = sap.ushell && sap.ushell.Container && sap.ushell.Container.getUser,
 					bIsShareInJamActive = fnGetUser ? fnGetUser().isJamActive() : false,
 					oModel = new JSONModel({
 						isShareInJamActive: bIsShareInJamActive
