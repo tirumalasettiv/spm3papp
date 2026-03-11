@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>spvUserInfo}" stretch="true" class="sapUiContentPadding">
+		<content>
+			<FormattedText htmlText="{htmlModel>/HTML}"/>
+		</content>
+		<endButton>
+			<Button text="Close" press="onSpvInfoDialogClose"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

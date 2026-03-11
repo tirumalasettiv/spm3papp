@@ -1,0 +1,119 @@
+.diffCurr .sapMText {
+    color: red !important;
+}
+
+.roundButton .sapMBtnInner {
+    border-radius: 2.5rem;
+}
+
+.sapUiCompVarMngmt .sapUICompVarMngmtTitle {
+    padding-left: 2.0rem !important;
+}
+
+.disablekb input {
+    pointer-events: none;
+    color: transparent;
+    text-shadow: 0 0 0 gray;
+}
+
+.sapMBtn.deleteFont .sapMBtnIcon {
+    color: red;
+}
+
+.redBG{
+    background-color: #FBD6D6 !important;
+}
+.cssRed{
+    color: red;
+}
+
+.sapMBtn.orangeFont .sapMBtnIcon {
+    color: Orange;
+}
+
+.sapMBtn.addFont .sapMBtnIcon {
+    color: #00465B;
+}
+
+.myAppDemoWT .myCustomText {
+    font-weight: bold;
+}
+
+.listIconColor .sapMSLIImgIcon {
+    color: #239e23;
+}
+
+.sapMSLITitleOnly {
+    color: #00465B;
+    font-weight: bold;
+}
+
+.sapMLabel {
+    color: #00465B!important;
+}
+
+.sapMListTblCell>.sapMText {
+    color: #00465B!important;
+}
+
+.sapMBtnTransparent {
+    color: #00465B;
+}
+
+.green {
+    color: #00465B;
+    font-weight: bold;
+}
+
+/*.sapUiTableRowHdrScr {
+    margin-left: -2rem !important;
+    /*display: none !important;*/
+}*/
+
+.sapUiTableColRowHdr {
+    margin-left: -2rem !important;
+}
+
+div.sapMBtnInner.sapMBtnEmphasized {
+    background-image: none;
+    background-color: green;
+    border-color: #00465B;
+    color: #ffffff;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.titleClsAdient.sapUiForm .sapUiFormTitle {
+    height: 0rem !important;
+}
+
+/*.sapUiTableRowHdrScr {
+    margin-left: -2rem !important;
+    /*display: none !important;*/
+}*/
+
+.sapUiTableColRowHdr {
+    margin-left: -2rem !important;
+}
+
+.objStatusBold >.sapMObjectNumberText {
+    font-weight: bold !important;
+    font-size: medium !important;
+}
+
+.note {
+    background-color: #e7e9ec;
+    padding: 0.6em 0.75em 0.6em 0.75em;
+    margin: 0.5rem ;
+}
+.blueNotes{
+	border-left: 0.6rem solid #0057d2 !important;
+}
+.successNotes{
+	border-left: 0.6rem solid #38a338 !important;
+}
+.warnNotes{
+	border-left: 0.6rem solid #f9a429 !important;
+}
+.errorNotes{
+	border-left: 0.6rem solid #ee0000 !important;
+}

@@ -1,0 +1,33 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>SpvPriceInfo}" resizable="true" draggable="true" contentWidth="550px" class="sapUiContentPadding">
+		<content>
+			<Table noDataText="{i18n>NoData}">
+				<columns>
+					<Column>
+						<header>
+							<Label text="{i18n>ValidFrom}"/>
+						</header>
+					</Column>
+					<Column>
+						<header>
+							<Label text="{i18n>ValidTo}"/>
+						</header>
+					</Column>
+					<Column>
+						<header>
+							<Label text="{i18n>currCode}"/>
+						</header>
+					</Column>
+					<Column hAlign="End">
+						<header>
+							<Label text="{i18n>price}"/>
+						</header>
+					</Column>
+				</columns>
+			</Table>
+		</content>
+		<endButton>
+			<Button text="{i18n>close}" press="onDialogClose"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

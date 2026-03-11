@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ResponsivePopover title="Row color code information" class="sapUiContentPadding">
+		<content>
+			<VBox width="200px">
+				<Text text="{i18n>bluText}" class="blueNotes note"/>
+				<Text text="{i18n>greText}" class="successNotes note"/>
+				<Text text="{i18n>war1Text}" class="warnNotes note"/>
+				<Text text="{i18n>war2Text}" class="warnNotes note"/>
+				<Text text="{i18n>errText}" class="errorNotes note"/>
+			</VBox>
+		</content>
+		
+	</ResponsivePopover>
+</core:FragmentDefinition>

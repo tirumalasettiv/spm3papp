@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>RetroPriceInfo}" resizable="true" draggable="true" contentWidth="550px" class="sapUiContentPadding">
+		<content>
+			<Table noDataText="{i18n>NoData}">
+				<columns>
+					<Column>
+						<header>
+							<Label text="Valid From"/>
+						</header>
+					</Column>
+					<Column>
+						<header>
+							<Label text="Valid To"/>
+						</header>
+					</Column>
+					<Column>
+						<header>
+							<Label text="Currency-Code"/>
+						</header>
+					</Column>
+					<Column hAlign="End">
+						<header>
+							<Label text="Price"/>
+						</header>
+					</Column>
+				</columns>
+				<!--<items>
+			<ColumnListItem>
+				<cells>
+					<Text text="{path:'ItemDataTableMDL>datab', formatter:'.formatter.formatDate'}"/>
+					<Text text="{path:'ItemDataTableMDL>datbi', formatter:'.formatter.formatDate'}"/>
+					<Text text="{konwa}"/>
+					<Text text="{price}"/>
+				</cells>
+			</ColumnListItem>
+		</items>-->
+			</Table>
+		</content>
+		<!--<beginButton>
+			<Button text="{i18n>confirm}" press="onPCConfirm"/>
+		</beginButton>-->
+		<endButton>
+			<Button text="{i18n>close}" press="onDialogClose"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>
