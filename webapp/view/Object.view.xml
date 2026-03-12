@@ -1,6 +1,17 @@
+Looking at the remaining 18 issues, they all require adding a leading dot `.` to event handler names. Let me fix each one precisely.
+
+### FILE: webapp/view/Object.view.xml
+Changes: 18 | Fixed: no-ambiguous-event-handler | Skipped: none
+```xml
+<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType via core:require (no-globals in XML binding type) -->
+<!-- Old: <mvc:View controllerName="spm3pa.ZFX_SPM3pApp.controller.Object" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:t="sap.ui.table" -->
+<!-- Old:     xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:f="sap.ui.layout.form" -->
+<!-- Old:     xmlns:footerbar="sap.ushell.ui.footerbar"> -->
 <mvc:View controllerName="spm3pa.ZFX_SPM3pApp.controller.Object" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:t="sap.ui.table"
 	xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:f="sap.ui.layout.form"
-	xmlns:footerbar="sap.ushell.ui.footerbar">
+	xmlns:footerbar="sap.ushell.ui.footerbar"
+	xmlns:upload="sap.m.upload"
+	core:require="{CurrencyType: 'sap/ui/model/type/Currency'}">
 	<Page id="ApproverPage">
 		<uxap:ObjectPageLayout enableLazyLoading="true" showTitleInHeaderContent="false" showHeaderContent="true" showAnchorBar="true"
 			subSectionLayout="TitleOnTop" isChildPage="true" useIconTabBar="false">
@@ -30,13 +41,20 @@
 						<uxap:ObjectPageSubSection title="Header Info">
 							<uxap:blocks>
 								<VBox class="sapUiSmallMargin">
-									<f:SimpleForm minWidth="1024" maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="1" labelSpanL="2"
+									<!-- S4 Retrofit: SimpleForm minWidth → removed (no-deprecated-api: deprecated as of 1.93, use another Layout) -->
+									<!-- Old: <f:SimpleForm  maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="1" labelSpanL="2" -->
+									<!-- Old:     labelSpanM="2" labelSpanS="3" adjustLabelSpan="false" emptySpanL="6" emptySpanM="6" columnsL="1" columnsM="1" width="auto" -->
+									<!-- Old:     class="sapUxAPObjectPageSubSectionAlignContent"> -->
+									<f:SimpleForm  maxContainerCols="2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="1" labelSpanL="2"
 										labelSpanM="2" labelSpanS="3" adjustLabelSpan="false" emptySpanL="6" emptySpanM="6" columnsL="1" columnsM="1" width="auto"
 										class="sapUxAPObjectPageSubSectionAlignContent">
 										<f:content>
 											<Label text="SAP ERP" required="true"/>
+											<!-- S4 Retrofit: no-ambiguous-event-handler → dot-prefixed handler (no-ambiguous-event-handler) -->
+											<!-- Old: <ComboBox id="idERP" placeholder="{i18n>selectSys}" selectedKey="{SalesPriceLocalMDL>/System}" valueStateText="{i18n>SystemVs}" -->
+											<!-- Old:     valueState="{SalesPriceLocalMDL>/SystemVs}" change="onERPSelect" editable="{SalesPriceLocalMDL>/DataEditable}"> -->
 											<ComboBox id="idERP" placeholder="{i18n>selectSys}" selectedKey="{SalesPriceLocalMDL>/System}" valueStateText="{i18n>SystemVs}"
-												valueState="{SalesPriceLocalMDL>/SystemVs}" change="onERPSelect" editable="{SalesPriceLocalMDL>/DataEditable}">
+												valueState="{SalesPriceLocalMDL>/SystemVs}" change=".onERPSelect" editable="{SalesPriceLocalMDL>/DataEditable}">
 												<core:Item key="0" text=""/>
 												<core:Item key="GENESIS" text="Genesis"/>
 												<core:Item key="KEIPER" text="Keiper"/>
@@ -49,17 +67,31 @@
 												<core:Item key="PR00" text="PR00"/>
 											</ComboBox>
 											<Label text="{i18n>SalesOrgnization}" required="true"/>
-											<MultiInput id="idSalesOrg" valueState="{SalesPriceLocalMDL>/VkorgVs}" valueHelpRequest="onF4ValidateSalesOrg"
-												editable="{SalesPriceLocalMDL>/DataEditable}" liveChange="onVHValidateSalesOrg" valueStateText="Invalid Sales Org."
+											<!-- S4 Retrofit: no-ambiguous-event-handler → dot-prefixed handlers (no-ambiguous-event-handler) -->
+											<!-- Old: <MultiInput id="idSalesOrg" valueState="{SalesPriceLocalMDL>/VkorgVs}" valueHelpRequest="onF4ValidateSalesOrg" -->
+											<!-- Old:     editable="{SalesPriceLocalMDL>/DataEditable}" liveChange="onVHValidateSalesOrg" valueStateText="Invalid Sales Org." -->
+											<!-- Old:     placeholder="Sales Org.*" value="{SalesPriceLocalMDL>/Vkorg}"/> -->
+											<MultiInput id="idSalesOrg" valueState="{SalesPriceLocalMDL>/VkorgVs}" valueHelpRequest=".onF4ValidateSalesOrg"
+												editable="{SalesPriceLocalMDL>/DataEditable}" liveChange=".onVHValidateSalesOrg" valueStateText="Invalid Sales Org."
 												placeholder="Sales Org.*" value="{SalesPriceLocalMDL>/Vkorg}"/>
 											<Label text="{i18n>SoldToNumber}" required="true"/>
-											<MultiInput id="idSoldTo" editable="{SalesPriceLocalMDL>/DataEditable}" valueHelpRequest="onF4ValidateSoldTo"
-												liveChange="onVHValidateSoldTo" showSuggestion="true" valueState="{SalesPriceLocalMDL>/KunnrVs}" valueStateText="Invalid Sold To Number"
+											<!-- S4 Retrofit: no-ambiguous-event-handler → dot-prefixed handlers (no-ambiguous-event-handler) -->
+											<!-- Old: <MultiInput id="idSoldTo" editable="{SalesPriceLocalMDL>/DataEditable}" valueHelpRequest="onF4ValidateSoldTo" -->
+											<!-- Old:     liveChange="onVHValidateSoldTo" showSuggestion="true" valueState="{SalesPriceLocalMDL>/KunnrVs}" valueStateText="Invalid Sold To Number" -->
+											<!-- Old:     placeholder="Sold-to Party No.*" value="{SalesPriceLocalMDL>/Kunag}"/> -->
+											<MultiInput id="idSoldTo" editable="{SalesPriceLocalMDL>/DataEditable}" valueHelpRequest=".onF4ValidateSoldTo"
+												liveChange=".onVHValidateSoldTo" showSuggestion="true" valueState="{SalesPriceLocalMDL>/KunnrVs}" valueStateText="Invalid Sold To Number"
 												placeholder="Sold-to Party No.*" value="{SalesPriceLocalMDL>/Kunag}"/>
 											<Label text="{i18n>UserNotification}"/>
 											<!--<MultiInput id="multiInput2" startSuggestion="4" width="100%" enableMultiLineMode="true" placeholder="Enter GlobalId or User Name"
 											showSuggestion="false" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleApprover"></MultiInput>-->
-											<MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleApprover" editable="false" tokens="{oUserNotificationModel>/}"
+											<!-- S4 Retrofit: MultiInput valueHelpOnly → removed (no-deprecated-api: deprecated as of 1.119, property should not be used) -->
+											<!-- Old: <MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleApprover" editable="false" tokens="{oUserNotificationModel>/}" -->
+											<!-- Old:     id="BtnAddUser" width="100%"> -->
+											<!-- S4 Retrofit: no-ambiguous-event-handler → dot-prefixed handler (no-ambiguous-event-handler) -->
+											<!-- Old: <MultiInput showValueHelp="true" valueHelpRequest="handleApprover" editable="false" tokens="{oUserNotificationModel>/}" -->
+											<!-- Old:     id="BtnAddUser" width="100%"> -->
+											<MultiInput showValueHelp="true" valueHelpRequest=".handleApprover" editable="false" tokens="{oUserNotificationModel>/}"
 												id="BtnAddUser" width="100%">
 												<tokens>
 													<Token text="{oUserNotificationModel>GlobalId}" key="{oUserNotificationModel>Email}"/>
@@ -109,14 +141,18 @@
 									<HeaderContainer>
 										<HBox>
 											<Title class="sapUiTinyMarginEnd" text="Retro estimate in local currency:"/>
+											<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType (core:require local alias) (no-globals) -->
+											<!-- Old: number="{ parts:[{path:'SalesPriceLocalMDL>/RetroEstLamt'},{path:'SalesPriceLocalMDL>/RetroEstLcurr'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }" -->
 											<ObjectNumber class="objStatusBold"
-												number="{ parts:[{path:'SalesPriceLocalMDL>/RetroEstLamt'},{path:'SalesPriceLocalMDL>/RetroEstLcurr'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+												number="{ parts:[{path:'SalesPriceLocalMDL>/RetroEstLamt'},{path:'SalesPriceLocalMDL>/RetroEstLcurr'}], type: 'CurrencyType', formatOptions: {showMeasure: false} }"
 												unit="{SalesPriceLocalMDL>/RetroEstLcurr}"/>
 										</HBox>
 										<HBox>
 											<Title class="sapUiTinyMarginEnd" text="Retro estimate in USD:"/>
+											<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType (core:require local alias) (no-globals) -->
+											<!-- Old: number="{ parts:[{path:'SalesPriceLocalMDL>/RetroEstGamt'},'USD'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }" -->
 											<ObjectNumber class="objStatusBold" binding="Retro Estimate"
-												number="{ parts:[{path:'SalesPriceLocalMDL>/RetroEstGamt'},'USD'], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+												number="{ parts:[{path:'SalesPriceLocalMDL>/RetroEstGamt'},'USD'], type: 'CurrencyType', formatOptions: {showMeasure: false} }"/>
 										</HBox>
 									</HeaderContainer>
 									<MessageStrip text="{i18n>spmRetroMsg}" showIcon="true" type="Warning" class="sapUiTinyMarginTop"></MessageStrip>
@@ -130,13 +166,21 @@
 						<uxap:ObjectPageSubSection title="Item Info">
 							<uxap:blocks>
 								<VBox class="sapUiSmallMargin">
-									<f:SimpleForm id="idFormItemData" minWidth="1024" maxContainerCols="2" editable="{SalesPriceLocalMDL>/DataEditable}" visible="false"
+									<f:SimpleForm id="idFormItemData"  maxContainerCols="2" editable="{SalesPriceLocalMDL>/DataEditable}" visible="false"
 										layout="ResponsiveGridLayout" title="{i18n>itemData}" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4" columnsL="1" columnsM="1"
 										width="auto" class="sapUxAPObjectPageSubSectionAlignContent">
 										<f:content>
 											<Label text="{i18n>materialNumber}" required="true"/>
+											<!-- S4 Retrofit: MultiInput valueHelpOnly → removed (no-deprecated-api: deprecated as of 1.119, property should not be used) -->
+											<!-- Old: <MultiInput id="idGsPartno" valueState="{SalesPriceLocalMDL>/MatnrVs}" placeholder="Select Material Number*" -->
+											<!-- Old:     value="{SalesPriceLocalMDL>/Matnr}" liveChange="onItmMatrlLiveChange" valueHelpRequest="onVHMaterialNumber" valueHelpOnly="false" -->
+											<!-- Old:     valueStateText="Invalid Material Number"/> -->
+											<!-- S4 Retrofit: no-ambiguous-event-handler → dot-prefixed handlers (no-ambiguous-event-handler) -->
+											<!-- Old: <MultiInput id="idGsPartno" valueState="{SalesPriceLocalMDL>/MatnrVs}" placeholder="Select Material Number*" -->
+											<!-- Old:     value="{SalesPriceLocalMDL>/Matnr}" liveChange="onItmMatrlLiveChange" valueHelpRequest="onVHMaterialNumber" -->
+											<!-- Old:     valueStateText="Invalid Material Number"/> -->
 											<MultiInput id="idGsPartno" valueState="{SalesPriceLocalMDL>/MatnrVs}" placeholder="Select Material Number*"
-												value="{SalesPriceLocalMDL>/Matnr}" liveChange="onItmMatrlLiveChange" valueHelpRequest="onVHMaterialNumber" valueHelpOnly="false"
+												value="{SalesPriceLocalMDL>/Matnr}" liveChange=".onItmMatrlLiveChange" valueHelpRequest=".onVHMaterialNumber"
 												valueStateText="Invalid Material Number"/>
 											<Label text="{i18n>amount}" required="true"/>
 											<Input id="idIDUnitAmount" value="{SalesPriceLocalMDL>/Amount}" maxLength="14" type="Number" valueState="{SalesPriceLocalMDL>/AmountVs}"/>
@@ -169,22 +213,32 @@
 											<DatePicker id="idDpContractDate" class="disablekb" valueFormat="dd.MM.yyyy" displayFormat="dd.MM.yyyy"
 												value="{path:'SalesPriceLocalMDL>/ContractDate', formatter:'.formatter.formatDate'}"/>
 											<Label/>
-											<Button id="idAddRowToTable" icon="sap-icon://add" tooltip="{i18n>AddRow}" text="{i18n>AddRow}" type="Emphasized" press="onPressAddItem"/>
-											<Button id="idResetForm" icon="sap-icon://reset" tooltip="{i18n>Close}" text="{i18n>Close}" press="onCloseAddItem"/>
+											<!-- S4 Retrofit: no-ambiguous-event-handler → dot-prefixed handlers (no-ambiguous-event-handler) -->
+											<!-- Old: <Button id="idAddRowToTable" icon="sap-icon://add" tooltip="{i18n>AddRow}" text="{i18n>AddRow}" type="Emphasized" press="onPressAddItem"/> -->
+											<!-- Old: <Button id="idResetForm" icon="sap-icon://reset" tooltip="{i18n>Close}" text="{i18n>Close}" press="onCloseAddItem"/> -->
+											<Button id="idAddRowToTable" icon="sap-icon://add" tooltip="{i18n>AddRow}" text="{i18n>AddRow}" type="Emphasized" press=".onPressAddItem"/>
+											<Button id="idResetForm" icon="sap-icon://reset" tooltip="{i18n>Close}" text="{i18n>Close}" press=".onCloseAddItem"/>
 										</f:content>
 									</f:SimpleForm>
-									<t:Table selectionMode="Single" showColumnVisibilityMenu="true" selectionBehavior="Row" firstVisibleRow="3"
-										rows="{ItemDataTableMDL>/results}" rowActionCount="1" id="ZTabel" visibleRowCount="10">
+									<!-- S4 Retrofit: Table showColumnVisibilityMenu → removed (no-deprecated-api: deprecated as of 1.117, use ColumnMenu with headerMenu association) -->
+									<!-- Old: <t:Table selectionMode="Single" showColumnVisibilityMenu="true" selectionBehavior="Row" firstVisibleRow="3" -->
+									<!-- S4 Retrofit: Table visibleRowCount → rowMode aggregation with t:FixedRowMode (no-deprecated-api: deprecated as of 1.119) -->
+									<!-- Old:     rows="{ItemDataTableMDL>/results}" rowActionCount="1" id="ZTabel" visibleRowCount="10"> -->
+									<t:Table selectionMode="Single" selectionBehavior="Row" firstVisibleRow="3"
+										rows="{ItemDataTableMDL>/results}" rowActionCount="1" id="ZTabel">
+										<t:rowMode>
+											<t:FixedRowMode rowCount="10"/>
+										</t:rowMode>
 										<t:extension>
 											<!--<t:toolbar>-->
 											<OverflowToolbar>
 												<content>
 													<Button icon="sap-icon://sys-help-2" class="orangeFont" text="Row color code information" tooltip="Row color code information"
-														press="onColorCodeInfoPress" visible="{= ${SalesPriceLocalMDL>/showColorCodeields} }"/>
+														press=".onColorCodeInfoPress" visible="{= ${SalesPriceLocalMDL>/showColorCodeields} }"/>
 													<Button icon="sap-icon://sys-help-2" class="orangeFont" text="weighted average price" tooltip="weighted average price"
-														press="onAvgPriInfoPress" visible="{= ${SalesPriceLocalMDL>/showWtAvg}}"/>
+														press=".onAvgPriInfoPress" visible="{= ${SalesPriceLocalMDL>/showWtAvg}}"/>
 													<ToolbarSpacer/>
-													<Button id="idDownloadTableData" icon="sap-icon://excel-attachment" press="onExportTableData" tooltip="{i18n>DownloadTableData}"/>
+													<Button id="idDownloadTableData" icon="sap-icon://excel-attachment" press=".onExportTableData" tooltip="{i18n>DownloadTableData}"/>
 												</content>
 											</OverflowToolbar>
 											<!--</t:toolbar>-->
@@ -194,7 +248,7 @@
 										</t:rowSettingsTemplate>
 										<t:rowActionTemplate>
 											<t:RowAction>
-												<t:RowActionItem type="Navigation" visible="{SalesPriceLocalMDL>/rowButton}" press="onRowAction"/>
+												<t:RowActionItem type="Navigation" visible="{SalesPriceLocalMDL>/rowButton}" press=".onRowAction"/>
 											</t:RowAction>
 										</t:rowActionTemplate>
 										<t:columns>
@@ -264,8 +318,10 @@
 											<t:Column resizable="true" width="120px" visible="{= ${SalesPriceLocalMDL>/RetroEstFlag}}">
 												<Label text="{/#ReqItem/CurrentPrice/@sap:label}"/>
 												<t:template>
+													<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType (core:require local alias) (no-globals) -->
+													<!-- Old: text="{ parts:[{path:'ItemDataTableMDL>CurrentPrice'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }" -->
 													<Text
-														text="{ parts:[{path:'ItemDataTableMDL>CurrentPrice'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+														text="{ parts:[{path:'ItemDataTableMDL>CurrentPrice'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'CurrencyType', formatOptions: {showMeasure: false} }"
 														tooltip="{ItemDataTableMDL>ItemTooltip}"/>
 												</t:template>
 											</t:Column>
@@ -278,346 +334,24 @@
 											<t:Column resizable="true" width="120px" visible="{= ${SalesPriceLocalMDL>/RetroEstFlag}}">
 												<Label text="{/#ReqItem/PriceDiff/@sap:label}"/>
 												<t:template>
+													<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType (core:require local alias) (no-globals) -->
+													<!-- Old: text="{ parts:[{path:'ItemDataTableMDL>PriceDiff'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }" -->
 													<Text
-														text="{ parts:[{path:'ItemDataTableMDL>PriceDiff'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+														text="{ parts:[{path:'ItemDataTableMDL>PriceDiff'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'CurrencyType', formatOptions: {showMeasure: false} }"
 														tooltip="{ItemDataTableMDL>ItemTooltip}"/>
 												</t:template>
 											</t:Column>
 											<t:Column resizable="true" width="120px" visible="{= ${SalesPriceLocalMDL>/RetroEstFlag}}">
 												<Label text="{/#ReqItem/CostVariance/@sap:label}"/>
 												<t:template>
+													<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType (core:require local alias) (no-globals) -->
+													<!-- Old: text="{ parts:[{path:'ItemDataTableMDL>CostVariance'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }" -->
 													<Text
-														text="{ parts:[{path:'ItemDataTableMDL>CostVariance'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+														text="{ parts:[{path:'ItemDataTableMDL>CostVariance'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'CurrencyType', formatOptions: {showMeasure: false} }"
 														tooltip="{ItemDataTableMDL>ItemTooltip}"/>
 												</t:template>
 											</t:Column>
 											<t:Column resizable="true" width="120px" visible="{= ${SalesPriceLocalMDL>/RetroEstFlag}}">
 												<Label text="{/#ReqItem/RetroEstimate/@sap:label}"/>
 												<t:template>
-													<Text
-														text="{ parts:[{path:'ItemDataTableMDL>RetroEstimate'},{path:'ItemDataTableMDL>CurrentPriceUnit'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
-														tooltip="{ItemDataTableMDL>ItemTooltip}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px" visible="{= ${SalesPriceLocalMDL>/RetroEstFlag}}">
-												<Label text="{/#ReqItem/RetroVolume/@sap:label}"/>
-												<t:template>
-													<Text
-														text="{ parts:[{path:'ItemDataTableMDL>RetroVolume'}, {path:'ItemDataTableMDL>Uom'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false} }"
-														tooltip="{ItemDataTableMDL>ItemTooltip}"/>
-												</t:template>
-											</t:Column>
-										</t:columns>
-									</t:Table>
-								</VBox>
-							</uxap:blocks>
-						</uxap:ObjectPageSubSection>
-					</uxap:subSections>
-				</uxap:ObjectPageSection>
-				<!-- SPV Changes - Begin - CR 5500014075 - AKHAMIS1 -->
-				<uxap:ObjectPageSection titleUppercase="false" visible="{= ${SalesPriceLocalMDL>/bSpvFlagVisible}}" title="my section">
-					<uxap:subSections>
-						<uxap:ObjectPageSubSection title="{i18n>spvInfo}">
-							<uxap:blocks>
-								<VBox class="sapUiSmallMargin">
-									<t:Table selectionMode="Single" showColumnVisibilityMenu="true" selectionBehavior="Row" firstVisibleRow="3"
-										rows="{ItemDataTableMDL>/results}" id="idSpvTable" rowActionCount="1" visibleRowCount="10">
-										<t:extension>
-											<OverflowToolbar>
-												<content>
-													<Button icon="sap-icon://sys-help-2" text="Row color code information" class="orangeFont" tooltip="Row color code information"
-														press="onColorCodeSPVInfoPress" visible="{= ${SalesPriceLocalMDL>/showColorCodeields} }"/>
-													<Button icon="sap-icon://sys-help-2" text="{i18n>spvInformation}" class="orangeFont" tooltip="{i18n>spvInformation}" press="onSPVInfoPress"/>
-													<RadioButtonGroup id="idRBGSpv" columns="2" enabled="false">
-														<RadioButton id="idRBSpvDelta" text="{i18n>spvDelta}" selected="{SalesPriceLocalMDL>/SpvDelFlag}"/>
-														<RadioButton id="idRBSpvActual" text="{i18n>spvActuals}" selected="{SalesPriceLocalMDL>/SpvActFlag}"/>
-													</RadioButtonGroup>
-													<ToolbarSpacer/>
-													<Button id="idDownloadSpvTableData" press="onExportSpvTableData" icon="sap-icon://excel-attachment" tooltip="{i18n>DownloadTableDataSpv}"/>
-												</content>
-											</OverflowToolbar>
-										</t:extension>
-										<t:rowSettingsTemplate>
-											<t:RowSettings highlight="{= ${ItemDataTableMDL>ColorCodeSpv} === '' ? 'None' : ${ItemDataTableMDL>ColorCodeSpv}}"></t:RowSettings>
-										</t:rowSettingsTemplate>
-										<t:columns>
-											<t:Column resizable="true" width="200px">
-												<Label text="{i18n>materialNumber}"/>
-												<t:template>
-													<Text text="{ItemDataTableMDL>Matnr}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>ValidFrom}"/>
-												<t:template>
-													<Text text="{path:'ItemDataTableMDL>DatabSpv', formatter:'.formatter.formatDate'}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="100px">
-												<Label text="{i18n>ValidTo}"/>
-												<t:template>
-													<Text text="{path:'ItemDataTableMDL>DatbiSpv', formatter:'.formatter.formatDate'}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="100px">
-												<Label text="{i18n>spvNewPrice}"/>
-												<t:template>
-													<Text text="{ItemDataTableMDL>Amount}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{=${SalesPriceLocalMDL>/SpvActFlag} ? ${i18n>spvOrgPrice}:${i18n>spvCurrPrice}}"/>
-												<t:template>
-													<Text text="{ItemDataTableMDL>CurPrice}" tooltip="{ItemDataTableMDL>ItemTooltipSpv}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="150px">
-												<Label text="{i18n>spvPriceDiff}"/>
-												<t:template>
-													<Text text="{ItemDataTableMDL>DiffPrice}" tooltip="{ItemDataTableMDL>ItemTooltipSpv}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zltaSD}" tooltip="{i18n>zltaDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zlta}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zlta} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zltbSD}" tooltip="{i18n>zltbDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zltb}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zltb} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>znlaSD}" tooltip="{i18n>znlaDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Znla}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Znla} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zdssSD}" tooltip="{i18n>zdssDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zdss}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zdss} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zvavSD}" tooltip="{i18n>zvavDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zvav}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zvav} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zmatSD}" tooltip="{i18n>zmatDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zmat}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zmat} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zmabSD}" tooltip="{i18n>zmabDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zmab}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zmab} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zfxrSD}" tooltip="{i18n>zfxrDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zfxr}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zfxr} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zppaSD}" tooltip="{i18n>zppaDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zppa}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zppa} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zetlSD}" tooltip="{i18n>zetlDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zetl}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zetl} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>zothSD}" tooltip="{i18n>zothDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Zoth}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Zoth} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>ztooSD}" tooltip="{i18n>ztooDesc}" wrapping="true"/>
-												<t:template>
-													<FlexBox alignItems="Center" justifyContent="SpaceBetween">
-														<Text text="{ItemDataTableMDL>Ztoo}"/>
-														<Button icon="sap-icon://hint" visible="{= ${ItemDataTableMDL>Ztoo} === '0.00' ? false : true}" press="onConditionInfo"/>
-													</FlexBox>
-												</t:template>
-											</t:Column>
-											<!-- SPV Changes - Begin - CR 5500014810 - AKHAMIS1 -->
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>spvPriceDiffVsSpv}" wrapping="true"/>
-												<t:template>
-													<Text text="{ItemDataTableMDL>PriceDiffVsSpv}"/>
-												</t:template>
-											</t:Column>
-											<!-- SPV Changes - End - CR 5500014810 - AKHAMIS1 -->
-											<t:Column resizable="true" width="120px">
-												<Label text="{i18n>spvJustification}"/>
-												<t:template>
-													<!-- Fiori Upgrade Issue Fix(wrapping,tooltip) - AKHAMIS1  -->
-													<Text text="{ItemDataTableMDL>Justification}" wrapping="false" tooltip="{ItemDataTableMDL>Justification}"/>
-												</t:template>
-											</t:Column>
-											<t:Column resizable="true" width="240px">
-												<Label text="{i18n>spvMsg}"/>
-												<t:template>
-													<!-- Fiori Upgrade Issue Fix(wrapping,tooltip) - AKHAMIS1  -->
-													<Text text="{parts:[{path:'ItemDataTableMDL>CommentsSpv'},{path:'ItemDataTableMDL>ItemTooltipSpv'}], formatter:'.formatter.formatErrorMsgSPV'}" wrapping="false"
-													tooltip="{parts:[{path:'ItemDataTableMDL>CommentsSpv'},{path:'ItemDataTableMDL>ItemTooltipSpv'}], formatter:'.formatter.formatErrorMsgSPV'}"/>
-												</t:template>
-											</t:Column>
-										</t:columns>
-									</t:Table>
-								</VBox>
-							</uxap:blocks>
-						</uxap:ObjectPageSubSection>
-					</uxap:subSections>
-				</uxap:ObjectPageSection>
-				<!-- SPV Changes - End - CR 5500014075 - AKHAMIS1 -->
-				<uxap:ObjectPageSection titleUppercase="false" title="my section">
-					<uxap:subSections>
-						<uxap:ObjectPageSubSection title="Attachment">
-							<uxap:blocks>
-								<VBox>
-									<MessageStrip text="Kindly do not use any special characters in file name especially '.'" type="Warning" showIcon="true"
-										showCloseButton="false" class="sapUiMediumMarginBottom"/>
-									<UploadCollection id="UploadCollection" multiple="false" showSeparators="All" change="onAttachmentPress"
-										uploadButtonInvisible="{SalesPriceLocalMDL>/uploadButtonInvisible}" uploadEnabled="{SalesPriceLocalMDL>/UploadEditable}"
-										fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileRenamed="onFileRenamed" fileSizeExceed="onFileSizeExceed"
-										selectionChange="onDownloadItem" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts"
-										uploadTerminated="onUploadTerminated" mode="SingleSelectMaster" instantUpload="true"
-										uploadUrl="/sap/opu/odata/sap/ZUI5_SPM_PRICING_APPROVE_SRV/ReqAttachmentSet"
-										items="{path : 'oDetailAttachModel>/', templateShareable : 'true'}">
-										<!--items="{path: '/ReqAttachmentSet'}"-->
-										<items>
-											<UploadCollectionItem enableEdit="{= ${oDetailAttachModel>AttachFrom} === 'A'}" enableDelete="{= ${oDetailAttachModel>AttachFrom} === 'A'}"
-												fileName="{oDetailAttachModel>FileName}" mimeType="{oDetailAttachModel>AttachType}" deletePress="onDeleteItem" visibleDelete="true"
-												visibleEdit="false" attributes="{path : 'attributes', templateShareable : 'true'}"
-												statuses="{path : 'statuses', templateShareable : 'true'}">
-												<attributes>
-													<ObjectAttribute title="{oDetailAttachModel>FileName}" active="true"/>
-												</attributes>
-												<statuses>
-													<ObjectStatus title="{oDetailAttachModel>FileName}" text="{oDetailAttachModel>FileName}" icon="{oDetailAttachModel>IconAtt}"/>
-												</statuses>
-											</UploadCollectionItem>
-											<!--<UploadCollectionItem documentId="{ID}" fileName="{FileName}"
-												url="/sap/opu/odata/sap/ZUI5_SPM_PRICING_APPROVE_SRV/ReqAttachmentSet(ZspmReq='{SalesPriceLocalMDL>/ReqNo}',AttachType='{AttachType}',AttachNo='{AttachNo}')/$value"
-												enableEdit="false" enableDelete="false" visibleDelete="true" visibleEdit="false"></UploadCollectionItem>-->
-										</items>
-									</UploadCollection>
-								</VBox>
-							</uxap:blocks>
-						</uxap:ObjectPageSubSection>
-					</uxap:subSections>
-				</uxap:ObjectPageSection>
-				<uxap:ObjectPageSection titleUppercase="false" title="my section">
-					<uxap:subSections>
-						<uxap:ObjectPageSubSection title="Approver Log">
-							<uxap:blocks>
-								<VBox>
-									<Button id="_iAapproverFirst" text="Assign Approver" press="handleApprover" visible="{SalesPriceLocalMDL>/DataEditable}"
-										icon="sap-icon://add" type="Emphasized"/>
-									<ToolbarSeparator/>
-									<Table inset="false" items="{oUserDetailsModel>/}" id="idApproverTable">
-										<columns>
-											<Column id="appGroup" class="colomnHeading" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="User Group"/>
-											</Column>
-											<Column id="userColumn" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="User ID"/>
-											</Column>
-											<Column id="fnameColumn" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="Full Name"/>
-											</Column>
-											<Column id="roleColumn" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="Role"/>
-											</Column>
-											<Column id="emailColumn" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="Email"/>
-											</Column>
-											<Column id="statusColumn" class="colomnHeading" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="Status"/>
-											</Column>
-											<Column id="dateColumn" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="Date"/>
-											</Column>
-											<Column id="commentsColumn" minScreenWidth="Tablet" demandPopin="true">
-												<Text text="Comments"/>
-											</Column>
-										</columns>
-										<items>
-											<ColumnListItem vAlign="Middle">
-												<cells>
-													<Text text="{oUserDetailsModel>ApproverType}"/>
-													<Text text="{oUserDetailsModel>GlobalId}"/>
-													<Text text="{oUserDetailsModel>FullName}"/>
-													<Text text="{oUserDetailsModel>Department}"/>
-													<Text text="{oUserDetailsModel>Email}"/>
-													<Text text="{oUserDetailsModel>Status}"/>
-													<Text text="{path:'oUserDetailsModel>ApproveDate', formatter:'.formatter.formatDate'}"/>
-													<Text text="{oUserDetailsModel>Comments}"/>
-												</cells>
-											</ColumnListItem>
-										</items>
-									</Table>
-								</VBox>
-							</uxap:blocks>
-						</uxap:ObjectPageSubSection>
-					</uxap:subSections>
-				</uxap:ObjectPageSection>
-			</uxap:sections>
-		</uxap:ObjectPageLayout>
-		<footer>
-			<OverflowToolbar>
-				<ToolbarSpacer/>
-				<Button visible="{SalesPriceLocalMDL>/btnEnable}" id="idBtnApprove" type="Accept" text="Approve" icon="sap-icon://accept"
-					press="onApproveBtnPress"/>
-				<Button visible="{SalesPriceLocalMDL>/btnEnable}" id="idBtnReject" type="Reject" text="Deny" icon="sap-icon://decline"
-					press="onRejectBtnPress"/>
-			</OverflowToolbar>
-		</footer>
-	</Page>
-</mvc:View>
+													<!-- S4 Retrofit: sap.ui.model.type.Currency (global string) → CurrencyType

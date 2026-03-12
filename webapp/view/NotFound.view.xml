@@ -3,15 +3,27 @@
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m">
 
-	<MessagePage
+	<!-- S4 Retrofit: sap.m.MessagePage → sap.m.IllustratedMessage (deprecated as of 1.112) -->
+	<!-- Old: <MessagePage
 		title="{i18n>notFoundTitle}"
 		text="{i18n>notFoundText}"
 		icon="{sap-icon://document}"
 		id="page"
 		description="">
 		<customDescription>
-			<Link id="link" text="{i18n>backToWorklist}" press="onLinkPressed" />
+			<Link id="link" text="{i18n>backToWorklist}" press=".onLinkPressed" />
 		</customDescription>
-	</MessagePage>
+	</MessagePage> -->
+	<!-- TODO:Retrofit: no-deprecated-api: MessagePage 'icon' (sap-icon://document) has no direct IllustratedMessage illustrationType equivalent — verify and replace illustrationType value manually (e.g. "sapIllus-PageNotFound" or "sapIllus-NoData") -->
+	<IllustratedMessage
+		title="{i18n>notFoundTitle}"
+		description="{i18n>notFoundText}"
+		illustrationType="sapIllus-NoData"
+		id="page"
+		enableDefaultTitleAndDescription="false">
+		<additionalContent>
+			<Link id="link" text="{i18n>backToWorklist}" press=".onLinkPressed" />
+		</additionalContent>
+	</IllustratedMessage>
 
 </mvc:View>

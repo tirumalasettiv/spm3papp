@@ -3,15 +3,25 @@
 	xmlns:mvc="sap.ui.core.mvc"
 	xmlns="sap.m">
 
-	<MessagePage
+	<!-- S4 Retrofit: sap.m.MessagePage → sap.m.IllustratedMessage (deprecated as of UI5 1.112, use IllustratedMessage instead) -->
+	<!-- Old: <MessagePage -->
+	<!-- Old: 	title="{i18n>objectTitle}" -->
+	<!-- Old: 	text="{i18n>noObjectFoundText}" -->
+	<!-- Old: 	icon="{sap-icon://product}" -->
+	<!-- Old: 	description="" -->
+	<!-- Old: 	id="page"> -->
+	<!-- Old: 	<customDescription> -->
+	<!-- Old: 		<Link id="link" text="{i18n>backToWorklist}" press=".onLinkPressed" /> -->
+	<!-- Old: 	</customDescription> -->
+	<!-- Old: </MessagePage> -->
+	<IllustratedMessage
 		title="{i18n>objectTitle}"
-		text="{i18n>noObjectFoundText}"
-		icon="{sap-icon://product}"
-		description=""
+		description="{i18n>noObjectFoundText}"
+		illustrationType="sapIllus-NoData"
 		id="page">
-		<customDescription>
-			<Link id="link" text="{i18n>backToWorklist}" press="onLinkPressed" />
-		</customDescription>
-	</MessagePage>
+		<additionalContent>
+			<Link id="link" text="{i18n>backToWorklist}" press=".onLinkPressed" />
+		</additionalContent>
+	</IllustratedMessage>
 
 </mvc:View>

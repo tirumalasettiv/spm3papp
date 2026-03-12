@@ -1,4 +1,8 @@
-sap.ui.define([], function () {
+// S4 Retrofit: sap/ui/core/Configuration → sap/base/i18n/Formatting (getFormatSettings deprecated since 1.120)
+/* Old: sap.ui.define(["sap/ui/core/Configuration", "sap/ui/core/format/DateFormat"], function (Configuration, DateFormat) { */
+// S4 Retrofit: sap/ui/core/Configuration import removed → sap/base/i18n/Formatting used directly (sap/ui/core/Configuration deprecated since 1.120, no longer needed)
+/* Old: sap.ui.define(["sap/ui/core/Configuration", "sap/ui/core/format/DateFormat", "sap/base/i18n/Formatting"], function (Configuration, DateFormat, Formatting) { */
+sap.ui.define(["sap/ui/core/format/DateFormat", "sap/base/i18n/Formatting"], function (DateFormat, Formatting) {
 	"use strict";
 
 	return {
@@ -16,12 +20,14 @@ sap.ui.define([], function () {
 			return parseFloat(sValue).toFixed(2);
 		},
 		formatDate: function (value) {
-			var sPattern = sap.ui.getCore().getConfiguration().getFormatSettings().getDatePattern("medium");
+			// S4 Retrofit: Configuration.getFormatSettings().getDatePattern → Formatting.getDatePattern (getFormatSettings deprecated since 1.120; use sap/base/i18n/Formatting instead)
+			/* Old: var sPattern = Configuration.getFormatSettings().getDatePattern("medium"); */
+			var sPattern = Formatting.getDatePattern("medium");
 			if (!sPattern) {
 				sPattern = "dd.MM.yyyy";
 			}
 			if (value) {
-				var oDateFormat = sap.ui.core.format.DateFormat.getDateTimeInstance({
+				var oDateFormat = DateFormat.getDateTimeInstance({
 					pattern: sPattern,
 					UTC: true
 				});
